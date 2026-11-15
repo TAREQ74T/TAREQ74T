@@ -1,0 +1,118 @@
+{
+  "commit": "debb4639f6a1a7e7ce7f3bb06a24d36e7e60e5d3",
+  "base": "http://127.0.0.1:4173",
+  "runAt": "2026-11-15T13:48:50.472Z",
+  "tests": [
+    {
+      "name": "capacity-and-lock",
+      "debug": {
+        "absCount": 2,
+        "relCount": 211,
+        "headingAfter": "280.6",
+        "alphaRaw": "280.6",
+        "rawHeading": "280.6",
+        "branch": "absolute",
+        "ignored": "1.0",
+        "sampleCount": 29,
+        "sampleLineCount": 29,
+        "usedNo": 16,
+        "usedYes": 13,
+        "hasNaN": false
+      },
+      "checks": [
+        {
+          "name": "absolute events > 0",
+          "pass": true,
+          "detail": 2
+        },
+        {
+          "name": "relative events > 200",
+          "pass": true,
+          "detail": 211
+        },
+        {
+          "name": "heading بعد التنعيم ≈ 280.6",
+          "pass": true,
+          "detail": "280.6"
+        },
+        {
+          "name": "samples ≤ 150",
+          "pass": true,
+          "detail": 29
+        },
+        {
+          "name": "no NaN",
+          "pass": true,
+          "detail": false
+        },
+        {
+          "name": "used=لا rows present",
+          "pass": true,
+          "detail": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "pollution-counter",
+      "debug": {
+        "ignored": "280.4",
+        "rawHeading": "280.6",
+        "alphaRaw": "280.6",
+        "branch": "absolute",
+        "headingAfter": "280.6",
+        "absCount": "2",
+        "relCount": "2"
+      },
+      "checks": [
+        {
+          "name": "آخر relative (متجاهَل) = 280.4",
+          "pass": true,
+          "detail": "280.4"
+        },
+        {
+          "name": "heading قبل التنعيم = 280.6",
+          "pass": true,
+          "detail": "280.6"
+        },
+        {
+          "name": "alpha الخام = 280.6",
+          "pass": true,
+          "detail": "280.6"
+        },
+        {
+          "name": "الفرع = absolute",
+          "pass": true,
+          "detail": "absolute"
+        },
+        {
+          "name": "no NaN",
+          "pass": true,
+          "detail": false
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "silence",
+      "counts": {
+        "debugClass": 0,
+        "debugTestid": 0
+      },
+      "checks": [
+        {
+          "name": ".qibla-debug count = 0",
+          "pass": true,
+          "detail": 0
+        },
+        {
+          "name": "[data-testid=\"qibla-debug\"] count = 0",
+          "pass": true,
+          "detail": 0
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true
+}
