@@ -1,0 +1,109 @@
+BC-014c playwright edge+10hz tests
+{
+  "commit": "055882b3aa3cbecb7aeaae473721d3050cded4d5",
+  "base": "http://127.0.0.1:4173",
+  "runAt": "2026-11-15T14:09:44.191Z",
+  "tests": [
+    {
+      "name": "edge-case-null-alpha",
+      "debug": {
+        "alphaRaw": "280.6",
+        "rawHeading": "280.6",
+        "branch": "absolute",
+        "headingAfter": "280.6",
+        "absCount": "3",
+        "relCount": "1"
+      },
+      "checks": [
+        {
+          "name": "alpha الخام = 280.6",
+          "pass": true,
+          "detail": "280.6"
+        },
+        {
+          "name": "heading قبل التنعيم = 280.6",
+          "pass": true,
+          "detail": "280.6"
+        },
+        {
+          "name": "الفرع = absolute",
+          "pass": true,
+          "detail": "absolute"
+        },
+        {
+          "name": "no NaN",
+          "pass": true,
+          "detail": false
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "10hz-throttle",
+      "debug": {
+        "relBefore": 1,
+        "relCount": 41,
+        "relDelta": 40,
+        "absBefore": 1,
+        "absCount": "1",
+        "rowCount": 9,
+        "minInterval": 107,
+        "tStart": 1863.3000000044703,
+        "tEnd": 2827.4000000059605,
+        "sampleTs": [
+          1866,
+          1988,
+          2106,
+          2221,
+          2340,
+          2460,
+          2567,
+          2685,
+          2804
+        ]
+      },
+      "checks": [
+        {
+          "name": "relCount delta = 40",
+          "pass": true,
+          "detail": {
+            "relBefore": 1,
+            "relCount": 41,
+            "relDelta": 40,
+            "absBefore": 1
+          }
+        },
+        {
+          "name": "deviceorientation sample rows ≈ 10 (8–12)",
+          "pass": true,
+          "detail": 9
+        },
+        {
+          "name": "min interval same type ≥ 100ms",
+          "pass": true,
+          "detail": {
+            "minInterval": 107,
+            "intervals": [
+              122,
+              118,
+              115,
+              119,
+              120,
+              107,
+              118,
+              119
+            ]
+          }
+        },
+        {
+          "name": "no NaN",
+          "pass": true,
+          "detail": false
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true
+}
+ALL PASS

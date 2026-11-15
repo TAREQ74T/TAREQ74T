@@ -213,10 +213,11 @@ export function useDeviceOrientation(): UseDeviceOrientationResult {
         hasReceivedAbsoluteRef.current = true
       }
 
-      const used =
+      const baseUsed =
         branch === 'webkit' ||
         branch === 'absolute' ||
         (branch === 'relative' && !hasReceivedAbsoluteRef.current)
+      const used = baseUsed && raw != null
 
       if (debugEnabledRef.current) {
         if (event.type === 'deviceorientationabsolute') {
