@@ -92,6 +92,10 @@ function isAndroidUserAgent(): boolean {
   return typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
 }
 
+function headingFromAbsoluteAlpha(alpha: number): number {
+  return (360 - alpha) % 360
+}
+
 function resolveBranch(event: DeviceOrientationEventLike): OrientationBranch {
   if (typeof event.webkitCompassHeading === 'number') {
     return 'webkit'
@@ -193,7 +197,7 @@ export function useDeviceOrientation(): UseDeviceOrientationResult {
 
       if (raw == null && typeof event.alpha === 'number') {
         if (event.type === 'deviceorientationabsolute') {
-          raw = event.alpha
+          raw = headingFromAbsoluteAlpha(event.alpha)
         } else {
           raw = isAndroidUserAgent()
             ? (event.alpha + 180) % 360
