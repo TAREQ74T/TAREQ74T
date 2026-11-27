@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { circularMean, circularResultant, signedAngleDiff } from '../utils/angle'
 
 export type OrientationStatus =
   | 'idle'
@@ -32,6 +33,9 @@ export interface OrientationSample {
 
 export const DEBUG_SAMPLE_LIMIT = 150
 const DEBUG_SAMPLE_MIN_INTERVAL_MS = 100
+const SMOOTHING_WINDOW = 5
+const STABILITY_THRESHOLD_DEG = 2
+const OPPOSITE_RESULTANT_EPSILON = 0.2
 
 export interface OrientationDebugSnapshot {
   alphaRaw: number | null
@@ -282,16 +286,22 @@ export function useDeviceOrientation(): UseDeviceOrientationResult {
       }
       const values = smoothingRef.current
       values.push(raw)
-      if (values.length > 5) {
+      if (values.length > SMOOTHING_WINDOW) {
         values.shift()
       }
-      const average =
-        values.reduce((sum, value) => sum + value, 0) / values.length
+      const resultant = circularResultant(values)
+      const mean = circularMean(values)
       setHeading((previous) => {
-        if (previous != null && Math.abs(average - previous) < 2) {
+        if (previous == null) {
+          return values[0]
+        }
+        if (resultant < OPPOSITE_RESULTANT_EPSILON) {
           return previous
         }
-        return average
+        if (Math.abs(signedAngleDiff(mean, previous)) < STABILITY_THRESHOLD_DEG) {
+          return previous
+        }
+        return mean
       })
     }
     listenerRef.current = handler
