@@ -1,0 +1,81 @@
+# BC-014d digest pairs
+#
+# COMBINED_SHA256 method:
+#   1) Per verifier, build a normalized JSON string:
+#      JSON.stringify({ script, result, passed, failed, checks: checks.map(c => [c.name, c.pass]) })
+#      (checks keep their original order; info/timestamp/preview are excluded).
+#   2) Per-verifier sha256 = SHA-256 hex of that normalized UTF-8 string.
+#   3) COMBINED_SHA256 = SHA-256 hex of the lines "<verifier>:<normalized>"
+#      joined by "\n", using the fixed verifier order below.
+#
+# Order: bc002-search, bc003-prayers, bc004-qibla, bc007-visual-polish, bc008-adhkar, bc009-layout, bc010a-nav, bc010b-palettes, bc010c-cities, bc010c-compass, dark-mode, sidebar-ratio, text-integrity
+
+verifier: bc002-search
+  baseline: result=PASS passed=9 failed=0 sha256=560af4fbb3989d24f1c1863247baa9ddf8c28952dd84eb1fbea2e7af599d68cc
+  afterA: result=PASS passed=9 failed=0 sha256=560af4fbb3989d24f1c1863247baa9ddf8c28952dd84eb1fbea2e7af599d68cc
+  afterB: result=PASS passed=9 failed=0 sha256=560af4fbb3989d24f1c1863247baa9ddf8c28952dd84eb1fbea2e7af599d68cc
+
+verifier: bc003-prayers
+  baseline: result=PASS passed=12 failed=0 sha256=67b16b95a6b88e86648fa80b7feda95b2079db7442ae86bac41e01d9811f6dda
+  afterA: result=PASS passed=12 failed=0 sha256=67b16b95a6b88e86648fa80b7feda95b2079db7442ae86bac41e01d9811f6dda
+  afterB: result=PASS passed=12 failed=0 sha256=67b16b95a6b88e86648fa80b7feda95b2079db7442ae86bac41e01d9811f6dda
+
+verifier: bc004-qibla
+  baseline: result=PASS passed=8 failed=0 sha256=6fd8cad859e850c781f609d5b8a45b4aed9e7431233f51b2413bd9adfcb55dfb
+  afterA: result=PASS passed=8 failed=0 sha256=6fd8cad859e850c781f609d5b8a45b4aed9e7431233f51b2413bd9adfcb55dfb
+  afterB: result=PASS passed=8 failed=0 sha256=6fd8cad859e850c781f609d5b8a45b4aed9e7431233f51b2413bd9adfcb55dfb
+
+verifier: bc007-visual-polish
+  baseline: result=PASS passed=15 failed=0 sha256=ccfb3b96b31a792b293349b1fa7cec5c430a4b92a2cd7e985c7fd14a73256a81
+  afterA: result=PASS passed=15 failed=0 sha256=ccfb3b96b31a792b293349b1fa7cec5c430a4b92a2cd7e985c7fd14a73256a81
+  afterB: result=PASS passed=15 failed=0 sha256=ccfb3b96b31a792b293349b1fa7cec5c430a4b92a2cd7e985c7fd14a73256a81
+
+verifier: bc008-adhkar
+  baseline: result=PASS passed=29 failed=0 sha256=0365bee0a5f76962fccfa01e3fdd02edd0ae3b034bfaa1c727e5e7714ff818b8
+  afterA: result=PASS passed=29 failed=0 sha256=0365bee0a5f76962fccfa01e3fdd02edd0ae3b034bfaa1c727e5e7714ff818b8
+  afterB: result=PASS passed=29 failed=0 sha256=0365bee0a5f76962fccfa01e3fdd02edd0ae3b034bfaa1c727e5e7714ff818b8
+
+verifier: bc009-layout
+  baseline: result=PASS passed=16 failed=0 sha256=922652f49bcb260b0d4cec3fc4a4aa93eae04dce596b98bd47deb82f94ccecf6
+  afterA: result=PASS passed=16 failed=0 sha256=922652f49bcb260b0d4cec3fc4a4aa93eae04dce596b98bd47deb82f94ccecf6
+  afterB: result=PASS passed=16 failed=0 sha256=922652f49bcb260b0d4cec3fc4a4aa93eae04dce596b98bd47deb82f94ccecf6
+
+verifier: bc010a-nav
+  baseline: result=PASS passed=8 failed=0 sha256=fd97c111f5e7a37e068cff1d155bd8c6b213f4749e6c34d2c1e7fb8b5730e5e2
+  afterA: result=PASS passed=8 failed=0 sha256=fd97c111f5e7a37e068cff1d155bd8c6b213f4749e6c34d2c1e7fb8b5730e5e2
+  afterB: result=PASS passed=8 failed=0 sha256=fd97c111f5e7a37e068cff1d155bd8c6b213f4749e6c34d2c1e7fb8b5730e5e2
+
+verifier: bc010b-palettes
+  baseline: result=PASS passed=8 failed=0 sha256=e7df34ab60a9f5b93143fba8fcbebf9886f1777f5144d548a4dc8872769fcd20
+  afterA: result=PASS passed=8 failed=0 sha256=e7df34ab60a9f5b93143fba8fcbebf9886f1777f5144d548a4dc8872769fcd20
+  afterB: result=PASS passed=8 failed=0 sha256=e7df34ab60a9f5b93143fba8fcbebf9886f1777f5144d548a4dc8872769fcd20
+
+verifier: bc010c-cities
+  baseline: result=PASS passed=8 failed=0 sha256=36aa81f037d027b282d8b45555991b1daaa9ca44196b7ab613673672208f2266
+  afterA: result=PASS passed=8 failed=0 sha256=36aa81f037d027b282d8b45555991b1daaa9ca44196b7ab613673672208f2266
+  afterB: result=PASS passed=8 failed=0 sha256=36aa81f037d027b282d8b45555991b1daaa9ca44196b7ab613673672208f2266
+
+verifier: bc010c-compass
+  baseline: result=PASS passed=7 failed=0 sha256=2480ec2b69650cef0ffdb47de7069c598e05b35554d0fd4afcbfe46ad3df67c0
+  afterA: result=PASS passed=7 failed=0 sha256=2480ec2b69650cef0ffdb47de7069c598e05b35554d0fd4afcbfe46ad3df67c0
+  afterB: result=PASS passed=7 failed=0 sha256=2480ec2b69650cef0ffdb47de7069c598e05b35554d0fd4afcbfe46ad3df67c0
+
+verifier: dark-mode
+  baseline: result=PASS passed=5 failed=0 sha256=5af2a81bbbd624d0828f0ea67a2bd899bbbefd8df82c5be55bb1fd1f042bc623
+  afterA: result=PASS passed=5 failed=0 sha256=5af2a81bbbd624d0828f0ea67a2bd899bbbefd8df82c5be55bb1fd1f042bc623
+  afterB: result=PASS passed=5 failed=0 sha256=5af2a81bbbd624d0828f0ea67a2bd899bbbefd8df82c5be55bb1fd1f042bc623
+
+verifier: sidebar-ratio
+  baseline: result=PASS passed=1 failed=0 sha256=135533d0f752c864647e97560c07c6a90104a05063e272187860f9a248ef3b01
+  afterA: result=PASS passed=1 failed=0 sha256=135533d0f752c864647e97560c07c6a90104a05063e272187860f9a248ef3b01
+  afterB: result=PASS passed=1 failed=0 sha256=135533d0f752c864647e97560c07c6a90104a05063e272187860f9a248ef3b01
+
+verifier: text-integrity
+  baseline: result=FAIL passed=18 failed=1 sha256=314e7a6b5b9cbdf43734486ab3482c44b3f703da2c72dce6c77dde4bb62f74ec
+  afterA: result=FAIL passed=18 failed=1 sha256=314e7a6b5b9cbdf43734486ab3482c44b3f703da2c72dce6c77dde4bb62f74ec
+  afterB: result=FAIL passed=18 failed=1 sha256=314e7a6b5b9cbdf43734486ab3482c44b3f703da2c72dce6c77dde4bb62f74ec
+
+combined:
+  baseline=3aa0d3a97196e1787ab94700e840629b58339e4f05338fc18b526a9b0798db3e
+  afterA=3aa0d3a97196e1787ab94700e840629b58339e4f05338fc18b526a9b0798db3e
+  afterB=3aa0d3a97196e1787ab94700e840629b58339e4f05338fc18b526a9b0798db3e

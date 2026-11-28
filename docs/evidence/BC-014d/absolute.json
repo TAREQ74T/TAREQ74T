@@ -1,0 +1,64 @@
+{
+  "base": "http://127.0.0.1:5199",
+  "result": "PASS",
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "absolute 352.3 -> 7.7",
+      "pass": true,
+      "detail": {
+        "branch": "absolute",
+        "alphaRaw": 352.3,
+        "rawHeading": 7.7,
+        "smoothed": 7.7,
+        "display": 8,
+        "headingText": "اتجاه الجهاز: °٨"
+      }
+    },
+    {
+      "name": "absolute 280.6 -> 79.4",
+      "pass": true,
+      "detail": {
+        "branch": "absolute",
+        "alphaRaw": 280.6,
+        "rawHeading": 79.4,
+        "smoothed": 79.4,
+        "display": 79,
+        "headingText": "اتجاه الجهاز: °٧٩"
+      }
+    },
+    {
+      "name": "absolute 167.3 -> 192.7",
+      "pass": true,
+      "detail": {
+        "branch": "absolute",
+        "alphaRaw": 167.3,
+        "rawHeading": 192.7,
+        "smoothed": 192.7,
+        "display": 193,
+        "headingText": "اتجاه الجهاز: °١٩٣"
+      }
+    },
+    {
+      "name": "absolute 79.5 -> 280.5",
+      "pass": true,
+      "detail": {
+        "branch": "absolute",
+        "alphaRaw": 79.5,
+        "rawHeading": 280.5,
+        "smoothed": 280.5,
+        "display": 281,
+        "headingText": "اتجاه الجهاز: °٢٨١"
+      }
+    },
+    {
+      "name": "silence (no ?debug=1)",
+      "pass": true,
+      "detail": {
+        "debugClass": 0,
+        "debugTestId": 0
+      }
+    }
+  ]
+}

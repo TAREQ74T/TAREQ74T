@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "passed": 11,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "circularMean([353, 0.4]) ≈ 356.7",
+      "pass": true,
+      "detail": "actual=356.7 expected=356.7 angularDiff=0"
+    },
+    {
+      "name": "circularMean([359, 1]) = 0",
+      "pass": true,
+      "detail": "actual=0 expected=0 angularDiff=0"
+    },
+    {
+      "name": "circularMean([179, 181]) = 180",
+      "pass": true,
+      "detail": "actual=180 expected=180 angularDiff=0"
+    },
+    {
+      "name": "circularMean([10, 20]) = 15 (no wrap)",
+      "pass": true,
+      "detail": "actual=15 expected=15 angularDiff=0"
+    },
+    {
+      "name": "circularMean([100, 120, 140]) = 120",
+      "pass": true,
+      "detail": "actual=120 expected=120 angularDiff=0"
+    },
+    {
+      "name": "signedAngleDiff(350, 10) = -20",
+      "pass": true,
+      "detail": "actual=-20 expected=-20 angularDiff=0"
+    },
+    {
+      "name": "signedAngleDiff(10, 350) = 20",
+      "pass": true,
+      "detail": "actual=20 expected=20 angularDiff=0"
+    },
+    {
+      "name": "signedAngleDiff(359, 1) = -2",
+      "pass": true,
+      "detail": "actual=-2 expected=-2 angularDiff=0"
+    },
+    {
+      "name": "circularResultant([0, 180]) ≈ 0 (opposition)",
+      "pass": true,
+      "detail": "resultant=6.123233995736766e-17"
+    },
+    {
+      "name": "circularResultant([10, 10, 10]) = 1",
+      "pass": true,
+      "detail": "resultant=0.9999999999999999"
+    },
+    {
+      "name": "signedAngleDiff range is [-180, 180]",
+      "pass": true,
+      "detail": "all sampled pairs in range"
+    }
+  ]
+}
