@@ -1,0 +1,37 @@
+# BC-014d — after-13 digest on 9e0c001 (published dist)
+#
+# Target dist: built at HEAD 9e0c001, debug build row "9e0c001" (no dirty).
+# Served via `vite preview` from /workspace/dist; PREVIEW_URL=http://127.0.0.1:5199.
+# Verifiers: scripts/verify/*.verify.mjs (unmodified). Results: RESULT_DIR=/tmp/bc014d-9e0c001/results
+#
+# COMBINED_SHA256 method (same as docs/evidence/BC-014d/digest-pairs.txt):
+#   normalize each verifier to {script,result,passed,failed,checks:[[name,pass],...]};
+#   sha256 that JSON; COMBINED = sha256 of "<verifier>:<json>" lines joined by "\n"
+#   in the fixed order below.
+#
+# Order: bc002-search, bc003-prayers, bc004-qibla, bc007-visual-polish, bc008-adhkar,
+#        bc009-layout, bc010a-nav, bc010b-palettes, bc010c-cities, bc010c-compass,
+#        dark-mode, sidebar-ratio, text-integrity
+
+bc002-search       result=PASS passed=9  failed=0  sha256=560af4fbb3989d24f1c1863247baa9ddf8c28952dd84eb1fbea2e7af599d68cc
+bc003-prayers      result=PASS passed=12 failed=0  sha256=67b16b95a6b88e86648fa80b7feda95b2079db7442ae86bac41e01d9811f6dda
+bc004-qibla        result=PASS passed=8  failed=0  sha256=6fd8cad859e850c781f609d5b8a45b4aed9e7431233f51b2413bd9adfcb55dfb
+bc007-visual-polish result=PASS passed=15 failed=0 sha256=ccfb3b96b31a792b293349b1fa7cec5c430a4b92a2cd7e985c7fd14a73256a81
+bc008-adhkar       result=PASS passed=29 failed=0  sha256=0365bee0a5f76962fccfa01e3fdd02edd0ae3b034bfaa1c727e5e7714ff818b8
+bc009-layout       result=PASS passed=16 failed=0  sha256=922652f49bcb260b0d4cec3fc4a4aa93eae04dce596b98bd47deb82f94ccecf6
+bc010a-nav         result=PASS passed=8  failed=0  sha256=fd97c111f5e7a37e068cff1d155bd8c6b213f4749e6c34d2c1e7fb8b5730e5e2
+bc010b-palettes    result=PASS passed=8  failed=0  sha256=e7df34ab60a9f5b93143fba8fcbebf9886f1777f5144d548a4dc8872769fcd20
+bc010c-cities      result=PASS passed=8  failed=0  sha256=36aa81f037d027b282d8b45555991b1daaa9ca44196b7ab613673672208f2266
+bc010c-compass     result=PASS passed=7  failed=0  sha256=2480ec2b69650cef0ffdb47de7069c598e05b35554d0fd4afcbfe46ad3df67c0
+dark-mode          result=PASS passed=5  failed=0  sha256=5af2a81bbbd624d0828f0ea67a2bd899bbbefd8df82c5be55bb1fd1f042bc623
+sidebar-ratio      result=PASS passed=1  failed=0  sha256=135533d0f752c864647e97560c07c6a90104a05063e272187860f9a248ef3b01
+text-integrity     result=FAIL passed=18 failed=1  sha256=314e7a6b5b9cbdf43734486ab3482c44b3f703da2c72dce6c77dde4bb62f74ec
+
+COMBINED_SHA256=3aa0d3a97196e1787ab94700e840629b58339e4f05338fc18b526a9b0798db3e
+#
+# Notes:
+# - bc002-search: first cold-start attempt hit harness skipSplash timeout (.surah-item);
+#   immediate retry PASS 9/0. Same normalized sha256 as baseline/afterA/afterB.
+# - text-integrity: 18 passed / 1 failed — identical known environmental source-cache
+#   hash mismatch as baseline and afterA/afterB; verifier untouched.
+# - COMBINED_SHA256 matches baseline/afterA/afterB: 3aa0d3a9...db3e (13/13 identical digests).
